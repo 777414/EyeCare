@@ -13,36 +13,36 @@ def read_config(config_path):
         config = json.load(fp)
     return config
 
-def show_notification():
+def show_notification(config:dict):
     toaster.show_toast(
-        title = "Заголовок",
-        msg = "Сообщение",
-        icon_path = r"imgs\logo.ico",
-        duration = 10,
+        title = config["app_name"],
+        msg = config["message"],
+        icon_path = config["message_icon"],
+        duration = config["message_timeout"],
         threaded = True
     )
 
-def notification_loop():
+def notification_loop(config: dict):
     while True:
-        time.sleep(10)
-        show_notification() 
+        time.sleep(config["message_interval"])
+        show_notification(config)
 
 def quit_app(icon, item):
     icon.stop()
 
-def create_tray_icon():
+def create_tray_icon(config:dict):
     menu = Menu(
-        MenuItem("Показать уведомление", lambda icon, item: show_notification()),
+        MenuItem("Показать уведомление", lambda icon, item: show_notification(config)),
         MenuItem("Выход", quit_app)
     )
 
-    icon = Icon("EyeCare", Image.open(r"imgs\notify.ico"), "EyeCare", menu)
+    icon = Icon(config["app_name"], Image.open(config["tray_icon"]), config["app_name"], menu)
     return icon
 
 if __name__ == "__main__":
     config = read_config("config.json")
 
-    threading.Thread(target = lambda: notification_loop(), daemon=True).start()
+    threading.Thread(target = lambda: notification_loop(config), daemon=True).start()
 
-    tray_icon = create_tray_icon()
+    tray_icon = create_tray_icon(config)
     tray_icon.run()

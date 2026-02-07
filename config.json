@@ -3,6 +3,6 @@
     "message": "Пора сделать перерыв 👀",
     "message_icon": "imgs\\logo.ico",
     "tray_icon": "imgs\\notify.ico",
-    "message_interval": 10,
-    "message_timeout": 5
+    "message_interval": 30,
+    "message_timeout": 3
 }
