@@ -1,0 +1,8 @@
+{
+    "app_name": "Фабрика Науки - EyeCare",
+    "message": "Пора сделать перерыв 👀",
+    "message_icon": "imgs\\logo.ico",
+    "tray_icon": "imgs\\notify.ico",
+    "message_interval": 10,
+    "message_timeout": 5
+}
