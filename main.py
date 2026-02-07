@@ -17,6 +17,7 @@ def quit_app(icon, item):
 
 def create_tray_icon():
     menu = Menu(
+        MenuItem("Показать уведомление", lambda icon, item: show_notification()),
         MenuItem("Выход", quit_app)
     )
 
