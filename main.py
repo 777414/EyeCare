@@ -1,6 +1,8 @@
 import time
 import threading
 import json
+import os
+from datetime import datetime
 
 from win10toast_click import ToastNotifier
 from pystray import Icon, MenuItem, Menu
@@ -40,9 +42,17 @@ def create_tray_icon(config:dict):
     return icon
 
 if __name__ == "__main__":
-    config = read_config("config.json")
+    try:
+        config = read_config("config.json")
 
-    threading.Thread(target = lambda: notification_loop(config), daemon=True).start()
+        threading.Thread(target = lambda: notification_loop(config), daemon=True).start()
 
-    tray_icon = create_tray_icon(config)
-    tray_icon.run()
+        tray_icon = create_tray_icon(config)
+        tray_icon.run()
+    except Exception as e:
+        if os.path.exists("ERR.txt"):
+            with open("ERR.txt", "a", encoding="UTF-8") as fp:
+                fp.write(f"{datetime.now().strftime("%d/%m/%Y %H:%M:%S")} [ERROR]: {e}\n")
+        else:
+            with open("ERR.txt", "x", encoding="UTF-8") as fp:
+                    fp.write(f"{datetime.now().strftime("%d/%m/%Y %H:%M:%S")} [ERROR]: {e}\n")
