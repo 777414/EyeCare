@@ -1,0 +1,1 @@
+pyinstaller --onefile --noconsole --name "EyeCare" -i imgs\logo.ico main.py
